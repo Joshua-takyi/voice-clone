@@ -1,0 +1,130 @@
+---
+
+---
+
+<div class="gradient-wrapper">
+  <div class="gradient-background"></div>
+  <div class="content">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .gradient-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  .gradient-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    background: linear-gradient(
+      135deg,
+      #d9c4a0 0%,
+      #fcc1c1 30%,
+      #bec89f 60%,
+      #d9c4a0 80%,
+      #fcc1c1 100%
+    );
+    background-size: 300% 300%;
+    animation: gradientShift 12s linear infinite;
+    will-change: background-position;
+  }
+
+  .gradient-background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      to top,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(255, 255, 255, 0.9) 15%,
+      rgba(255, 255, 255, 0.6) 35%,
+      rgba(255, 255, 255, 0.3) 55%,
+      rgba(255, 255, 255, 0.1) 75%,
+      transparent 100%
+    );
+  }
+
+  .content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+  }
+
+  @keyframes gradientShift {
+    0% {
+      background-position: 0% 50%;
+    }
+    33.333% {
+      background-position: 100% 0%;
+    }
+    66.666% {
+      background-position: 0% 100%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Additional subtle overlay for depth */
+  .gradient-background::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+      ellipse at center top,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(255, 255, 255, 0.02) 50%,
+      transparent 80%
+    );
+    animation: subtlePulse 8s ease-in-out infinite alternate;
+    will-change: opacity;
+  }
+
+  @keyframes subtlePulse {
+    0% {
+      opacity: 0.3;
+    }
+    100% {
+      opacity: 0.1;
+    }
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .gradient-wrapper {
+      min-height: 100svh; /* Use svh for better mobile support */
+    }
+
+    .gradient-background {
+      animation-duration: 16s; /* Even slower on mobile for better performance */
+      background-size: 250% 250%;
+    }
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    .gradient-background,
+    .gradient-background::after {
+      animation: none;
+    }
+
+    .gradient-background {
+      background-position: 50% 50%;
+    }
+  }
+</style>

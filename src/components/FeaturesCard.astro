@@ -1,0 +1,39 @@
+---
+import type { ImageMetadata } from 'astro';
+import OptimizedImage from './OptimizedImage.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: ImageMetadata;
+  alt?: string;
+}
+const { title, description, image, alt = '' } = Astro.props;
+---
+
+<div
+  class="flex flex-col items-center backdrop-blur-lg p-6 rounded-3xl h-[28rem] bg-[#f3f3f3]"
+>
+  <!-- Header -->
+  <div class="mb-4">
+    <h3 class="font-semibold text-2xl capitalize mb-3">
+      {title}
+    </h3>
+    <p class="leading-relaxed max-w-sm">
+      {description}
+    </p>
+  </div>
+
+  <!-- Image Container -->
+
+  <OptimizedImage
+    src={image}
+    alt={alt}
+    width={400}
+    height={400}
+    quality={90}
+    format="webp"
+    class="rounded-2xl"
+    loading="lazy"
+  />
+</div>

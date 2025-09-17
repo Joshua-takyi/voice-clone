@@ -1,0 +1,30 @@
+---
+import plant from '../../public/images/plant.svg';
+import OptimizedImage from './OptimizedImage.astro';
+import Wrapper from './Wrapper.astro';
+---
+
+<section class="lg:mt-16 mt-1 p-3">
+  <Wrapper>
+    <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 lg:gap-10 gap-5">
+      <div class="flex flex-col justify-center items-center">
+        <p class="font-serif lg:text-[3rem] font-light text-[2rem]">
+          Intro to Voicenotes from the founder
+        </p>
+        <div class="flex gap-2">
+          <OptimizedImage src={plant} alt="Plant" class="h-10 w-10" />
+          <p class="font-medium text-[1rem] text-center lg:text-left">
+            We&quot;re committed to privacy, longevity, and beauty. Watch our
+            backstory.
+          </p>
+        </div>
+      </div>
+      <video controls autoplay width="100%" height="auto" class="rounded-xl">
+        <source
+          src="https://cdn.voicenotes.com/assets/landing-videos/founder-intro-to-voicenotes.mp4"
+          type="video/mp4"
+        />
+      </video>
+    </div>
+  </Wrapper>
+</section>

@@ -1,0 +1,32 @@
+---
+import OptimizedImage from './OptimizedImage.astro';
+
+interface props {
+  icon?: string;
+  bold?: string;
+  description?: string;
+}
+
+const { icon, bold, description } = Astro.props;
+---
+
+<div class="flex gap-3 sm:gap-4 items-start p-2">
+  <!-- Icon Container -->
+  <div class="flex-shrink-0">
+    <OptimizedImage
+      src={icon}
+      alt={description}
+      width={24}
+      height={24}
+      quality={80}
+      format="webp"
+      class="w-6 h-6 object-contain"
+      loading="lazy"
+    />
+  </div>
+
+  <div class="text-[1rem]">
+    <span data-v-09b6b461="" class="font-semibold">{bold}</span>
+    {description}
+  </div>
+</div>

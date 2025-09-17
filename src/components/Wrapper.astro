@@ -1,0 +1,10 @@
+---
+interface WrapperProps {
+  className?: string;
+}
+const { className }: WrapperProps = Astro.props;
+---
+
+<div class={`${className} mx-auto container max-w-[65rem]  w-full p-3`}>
+  <slot />
+</div>

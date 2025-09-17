@@ -1,0 +1,49 @@
+---
+import PriceCard from './PriceCard.astro';
+import Wrapper from './Wrapper.astro';
+---
+
+<section id="pricing" class="lg:scroll-mt-16 mt-2 p-2">
+  <h4 class="font-serif lg:text-[4.4rem] text-[3rem] text-center my-7">
+    Pricing
+  </h4>
+  <Wrapper>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <PriceCard
+        title="Individual"
+        description="A second brain for your daily use."
+        benefits={[
+          'Unlimited notes & meetings.',
+          'Designed for personal & professional use.',
+          'Works well on mobile, desktop, and watch.',
+          'Community of 500,000+ note-takers.',
+        ]}
+        pricing={{
+          monthly: '$14.99 per month',
+          yearly: '$99.99 per year',
+          originalPrice: '$199',
+          gradientFrom: '#092521',
+          gradientTo: '#0E3934',
+        }}
+      />
+
+      <PriceCard
+        title="Teams"
+        description="Give your team the gift of memory."
+        benefits={[
+          'Add unlimited users. No per-user pricing.',
+          'Record meetings without a bot.',
+          'Build your company knowledge base.',
+          'Up to 10,000 minutes. Add-ons available.',
+        ]}
+        pricing={{
+          monthly: '$49 per month',
+          originalPrice: '$199',
+          gradientFrom: '#6B3F3F',
+          gradientTo: '#4C2C2C',
+          isTeam: true,
+        }}
+      />
+    </div>
+  </Wrapper>
+</section>

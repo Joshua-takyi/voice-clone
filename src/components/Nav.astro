@@ -1,0 +1,315 @@
+---
+import Header from '../../public/images/mainLogo.svg';
+import OptimizedImage from './OptimizedImage.astro';
+import Wrapper from './Wrapper.astro';
+const navLinks = [
+  {
+    name: 'Features',
+    href: '#features',
+  },
+  {
+    name: 'use cases',
+    href: '#use-cases',
+  },
+  {
+    name: 'Pricing',
+    href: '#pricing',
+  },
+];
+---
+
+<nav
+  id="navbar"
+  class="h-16 z-50 fixed top-0 w-full flex transition-all ease-in-out duration-[0.25s]"
+>
+  <Wrapper className="flex items-center justify-between">
+    <a href="/">
+      <header class="">
+        <OptimizedImage
+          src={Header}
+          alt="Beautiful landscape showcasing our project vision"
+          width={40}
+          height={40}
+          quality={80}
+          format="webp"
+          class="w-full h-auto"
+          loading="eager"
+        />
+      </header>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <div class="hidden md:flex items-center justify-center gap-5">
+      <div class="flex items-center gap-2">
+        {
+          navLinks.map(_link => (
+            <a
+              class="px-4 py-2 text-sm font-medium list-none transition-all hover:bg-gray-100 rounded-md cursor-pointer"
+              href={_link.href}
+            >
+              {_link.name}
+            </a>
+          ))
+        }
+      </div>
+      <div class="flex gap-4 items-center justify-center">
+        <button
+          class="text-sm list-none transition-all hover:bg-gray-100 hover:rounded-md p-2 cursor-pointer"
+        >
+          Log in
+        </button>
+        <button
+          class="text-sm rounded-full bg-[#0e3934] text-white px-3 py-2 text-center flex items-center justify-center cursor-pointer font-semibold"
+        >
+          Sign Up
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Hamburger Button -->
+    <button
+      id="hamburger-btn"
+      class="md:hidden flex flex-col items-center justify-center w-8 h-8 space-y-1 focus:outline-none"
+      aria-label="Toggle navigation menu"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+    >
+      <span
+        class="hamburger-line w-6 h-0.5 bg-gray-800 transition-all duration-300 ease-in-out"
+      ></span>
+      <span
+        class="hamburger-line w-6 h-0.5 bg-gray-800 transition-all duration-300 ease-in-out"
+      ></span>
+      <span
+        class="hamburger-line w-6 h-0.5 bg-gray-800 transition-all duration-300 ease-in-out"
+      ></span>
+    </button>
+  </Wrapper>
+
+  <!-- Mobile Menu Overlay -->
+  <div
+    id="mobile-menu"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    class="md:hidden fixed inset-0 bg-black bg-opacity-60 z-40 opacity-0 invisible transition-all duration-300 ease-in-out"
+  >
+    <!-- Mobile Menu Panel -->
+    <div
+      class="absolute right-0 top-0 h-full w-80 max-w-[85vw] sm:max-w-[85vw] bg-white shadow-xl transform translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto"
+      style="-webkit-overflow-scrolling: touch;"
+    >
+      <!-- Mobile Menu Header -->
+      <div class="flex items-center justify-between p-4 border-b gap-2">
+        <h2 class="text-lg font-semibold">Menu</h2>
+        <button
+          id="close-menu-btn"
+          class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 focus:outline-none"
+          aria-label="Close menu"
+        >
+          <span class="text-2xl text-gray-600">&times;</span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Content -->
+      <div class="p-4 space-y-4">
+        <!-- Navigation Links -->
+        <div class="space-y-2">
+          {
+            navLinks.map(_link => (
+              <a
+                class="block px-4 py-3 text-base font-medium text-gray-800 hover:bg-gray-100 rounded-md transition-colors duration-200 mobile-nav-link"
+                href={_link.href}
+              >
+                {_link.name}
+              </a>
+            ))
+          }
+        </div>
+
+        <!-- Divider -->
+        <hr class="border-gray-200" />
+
+        <!-- Auth Buttons -->
+        <div class="space-y-3">
+          <button
+            class="w-full text-left px-4 py-3 text-base font-medium text-gray-800 hover:bg-gray-100 rounded-md transition-colors duration-200"
+          >
+            Log in
+          </button>
+          <button
+            class="w-full rounded-lg bg-[#0e3934] text-white px-4 py-3 text-center font-semibold text-base transition-colors duration-200 hover:bg-[#0e3934]/90"
+          >
+            Sign Up
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const nav = /** @type {HTMLElement | null} */ (
+    document.getElementById('navbar')
+  );
+  const hamburgerBtn = /** @type {HTMLButtonElement | null} */ (
+    document.getElementById('hamburger-btn')
+  );
+  const mobileMenu = /** @type {HTMLElement | null} */ (
+    document.getElementById('mobile-menu')
+  );
+  const closeMenuBtn = /** @type {HTMLButtonElement | null} */ (
+    document.getElementById('close-menu-btn')
+  );
+
+  let isMenuOpen = false;
+  // Use an empty string to ensure this variable is always a string (avoids implicit-any warnings)
+  let lastFocusedId = '';
+  // store page scroll Y so we can restore it after unlocking scroll
+  let savedScrollY = 0;
+  function handleScroll() {
+    if (window.scrollY > 50) {
+      nav?.classList.add('backdrop-blur-xl', 'bg-white/60');
+    } else {
+      nav?.classList.remove('backdrop-blur-xl', 'bg-white/60');
+    }
+  }
+
+  function openMobileMenu() {
+    if (!mobileMenu || !hamburgerBtn) return;
+
+    // Save the id of the currently focused element so we can restore focus later.
+    lastFocusedId =
+      document.activeElement && document.activeElement.id
+        ? document.activeElement.id
+        : '';
+
+    mobileMenu.classList.remove('opacity-0', 'invisible');
+    mobileMenu.classList.add('opacity-100', 'visible');
+    mobileMenu.setAttribute('aria-hidden', 'false');
+
+    const menuPanel = mobileMenu.querySelector('div');
+    if (menuPanel) {
+      menuPanel.classList.remove('translate-x-full');
+      menuPanel.classList.add('translate-x-0');
+    }
+
+    // Animate hamburger to X
+    const lines = hamburgerBtn.querySelectorAll('.hamburger-line');
+    if (lines) {
+      lines[0].classList.add('rotate-45', 'translate-y-1.5');
+      lines[1].classList.add('opacity-0');
+      lines[2].classList.add('-rotate-45', '-translate-y-1.5');
+    }
+
+    hamburgerBtn.setAttribute('aria-expanded', 'true');
+    isMenuOpen = true;
+
+    // Lock body scroll without causing layout shift:
+    // Save current scroll position, then set body to fixed with negative top offset.
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${savedScrollY}px`;
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+    document.body.style.overflow = 'hidden';
+
+    // Move focus to close button for keyboard users
+    closeMenuBtn?.focus();
+  }
+
+  function closeMobileMenu() {
+    if (!mobileMenu || !hamburgerBtn) return;
+
+    const menuPanel = mobileMenu.querySelector('div');
+    if (menuPanel) {
+      menuPanel.classList.add('translate-x-full');
+      menuPanel.classList.remove('translate-x-0');
+    }
+
+    // Delay hiding the overlay to allow animation to complete
+    setTimeout(() => {
+      mobileMenu.classList.add('opacity-0', 'invisible');
+      mobileMenu.classList.remove('opacity-100', 'visible');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+
+      // Restore body scroll and page position after overlay hidden
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      document.body.style.overflow = '';
+      // restore scroll position where the user left off
+      window.scrollTo(0, savedScrollY || 0);
+
+      // Restore focus to the previously focused element (if it had an id) or back to the hamburger
+      if (lastFocusedId !== '') {
+        const el = document.getElementById(lastFocusedId);
+        el?.focus();
+        lastFocusedId = '';
+      } else {
+        hamburgerBtn?.focus();
+      }
+
+      // reset saved scroll
+      savedScrollY = 0;
+    }, 300);
+
+    // Reset hamburger animation
+    const lines = hamburgerBtn.querySelectorAll('.hamburger-line');
+    if (lines) {
+      lines[0].classList.remove('rotate-45', 'translate-y-1.5');
+      lines[1].classList.remove('opacity-0');
+      lines[2].classList.remove('-rotate-45', '-translate-y-1.5');
+    }
+
+    hamburgerBtn.setAttribute('aria-expanded', 'false');
+    isMenuOpen = false;
+  }
+
+  function toggleMobileMenu() {
+    if (isMenuOpen) closeMobileMenu();
+    else openMobileMenu();
+  }
+
+  // Event listeners
+  window.addEventListener('scroll', handleScroll);
+
+  hamburgerBtn?.addEventListener('click', toggleMobileMenu);
+  closeMenuBtn?.addEventListener('click', closeMobileMenu);
+
+  // Close menu when clicking on overlay (but not when clicking inside panel)
+  mobileMenu?.addEventListener('click', e => {
+    if (e.target === mobileMenu) {
+      closeMobileMenu();
+    }
+  });
+
+  // Close menu when clicking on navigation links
+  // query inside in case Links are re-rendered
+  function bindMobileNavLinks() {
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+  }
+
+  bindMobileNavLinks();
+
+  // Close menu on escape key
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && isMenuOpen) {
+      closeMobileMenu();
+    }
+  });
+
+  // Handle window resize
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768) {
+      // md breakpoint
+      if (isMenuOpen) closeMobileMenu();
+    }
+  });
+</script>

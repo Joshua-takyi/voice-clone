@@ -1,0 +1,126 @@
+---
+import even from '../../public/images/even.svg';
+import quotes from '../../public/images/quotes.svg';
+import cat from '../../public/images/user-review-1.jpeg';
+import appStore from '../../public/images/user-review-3.png';
+import reddit from '../../public/images/user-review-4.png';
+import InlineCard from './InlineCard.astro';
+import Wrapper from './Wrapper.astro';
+
+import TweetCard from './tweetCard.astro';
+---
+
+<section id="use-cases" class="scroll-mt-16">
+  <h2 class="font-serif lg:text-[4.4rem] text-[3rem] text-center my-7">
+    Use Cases
+  </h2>
+  <Wrapper className="">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-10">
+      <div class="flex flex-col gap-12 w-full">
+        <h3
+          class="rounded-full text-xl inline-flex border-2 border-dark px-4 py-2 font-inter-medium mb-8 mx-auto"
+        >
+          Personal life
+        </h3>
+        <InlineCard
+          icon={even}
+          bold="Voice journaling"
+          description=" — Reflect on your daily life, keep a gratitude log, and build a personal library of memories—all in your voice."
+        />
+        <InlineCard
+          icon={even}
+          bold="Doctor appointments"
+          description="— Doctor’s advice or therapy breakthroughs, record and save your treatment plan, crucial advice, and takeaways."
+        />
+        <TweetCard
+          avatar={cat}
+          icon={quotes}
+          username="Product Hunt"
+          description="Voicenotes, this year’s Bootstrapped winner, is one of those [[ ‘how did I live without this?’ ]] tools, turning your voice memos into searchable notes."
+        />
+        <InlineCard
+          icon={even}
+          bold="Creative ideas"
+          description=" — Ideas strike you at odd times—whether you’re a writer, creator, entrepreneur, or hobbyist. Capture more, faster, without typing."
+        />
+        <InlineCard
+          icon={even}
+          bold="Lecture notes"
+          description="— Never miss a lesson. Capture lectures and class discussions, share your notes with your friends, and split the bills."
+        />
+        <InlineCard
+          icon={even}
+          bold="Home projects"
+          description=" — Record and remember plumber/electrician instructions, keep track of quotes, and manage home projects."
+        />
+        <TweetCard
+          icon={quotes}
+          avatar={reddit}
+          username="u/fettuccinaa"
+          description="I LOVE the WhatsApp integration... I tried it immediately and it almost made me crying. [[ I took an old vocal note on WhatsApp from my youngest daughter and shared it to the Voicenotes WhatsApp chat ]] I have and... bang onto Voicenotes and forever with me :)"
+        />
+
+        <InlineCard
+          icon={even}
+          bold="Record & preserve memories"
+          description=" — Cherish your stories, heartfelt WhatsApp chats (send to Voicenotes’ bot), or your grandmother’s recipes—in their original voice."
+        />
+      </div>
+      <div class="flex flex-col gap-8 w-full">
+        <h3
+          class="rounded-full text-xl inline-flex border-2 border-dark px-4 py-2 font-inter-medium mb-8 mx-auto"
+        >
+          Teams & Work
+        </h3>
+        <InlineCard
+          icon={even}
+          bold="Sales & client calls"
+          description=" Keep context at your fingertips. Remember pain points, opportunities, takeaways, and follow-up details to seal the deal."
+        />
+        <InlineCard
+          icon={even}
+          bold="Project progress logging"
+          description=" — Track what you did, what got stuck, and what’s next. Works just as well for coding sprints as it does for side projects or for your woodworking project."
+        />
+        <TweetCard
+          avatar={appStore}
+          icon={quotes}
+          username="Katiealh"
+          description="[[Brilliant assistant]]. Been using this to take my meeting minutes and it’s so good at capturing all of the points and making me much more efficient in my life!"
+        />
+        <InlineCard
+          icon={even}
+          bold="Customer support"
+          description=" — Capture real customer voices—feature requests, bug reports, or frustrations—without losing the nuance. Share with your team to build with empathy and ship the right fixes."
+        />
+        <InlineCard
+          icon={even}
+          bold="Team management & collab"
+          description=" — Quickly log context on each team member—wins, blockers, and next steps. Share updates in your own voice to keep everyone aligned without long meetings."
+        />
+        <InlineCard
+          icon={even}
+          bold="Home projects"
+          description=" — Record and remember plumber/electrician instructions, keep track of quotes, and manage home projects."
+        />
+        <TweetCard
+          icon={quotes}
+          avatar={appStore}
+          username="an0nym0us"
+          description="Exactly what I needed to record and [[transcribe in-person meetings.]] This has met the need at a better price point (and with more effective single case use) than just about anything else."
+        />
+
+        <InlineCard
+          icon={even}
+          bold="Interviews & recruiting"
+          description=" — Record candidate conversations, note red flags or standout moments, and share takeaways with your team to make better hiring decisions."
+        />
+        <InlineCard
+          icon={even}
+          bold="EOD Reports"
+          description=" — Wrap up your day with quick voice summaries. Capture what got done, what’s pending, and what needs attention tomorrow—without writing a word."
+        />
+      </div>
+    </div>
+  </Wrapper>
+</section>

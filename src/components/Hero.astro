@@ -1,0 +1,67 @@
+---
+import desktop from '../../public/images/download-resource-desktop-v1.png';
+import mobile from '../../public/images/download-resource-mobile.png';
+import watch from '../../public/images/download-resource-watch.png';
+import web from '../../public/images/download-resource-webpage.png';
+import HeroImage from '../../public/images/hero.svg';
+import DownloadCard from './DownloadCard.astro';
+import GradientWrapper from './GradientWrapper.astro';
+import OptimizedImage from './OptimizedImage.astro';
+import Wrapper from './Wrapper.astro';
+---
+
+<GradientWrapper>
+  <section id="hero" class="h-[100dvh] pt-20 p-3">
+    <div class="flex justify-center items-center mt-5">
+      <OptimizedImage
+        src={HeroImage}
+        alt="Voicenotes logo"
+        class="rounded-xl bg-white p-2 h-[10rem] w-[10rem]"
+        width={120}
+        height={120}
+        quality={80}
+        format="webp"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="flex flex-col gap-4 items-center text-center">
+      <h1 class="lg:text-[5rem] text-[3rem] font-serif">Voicenotes</h1>
+      <div class="lg:w-2xl w-full">
+        <p
+          class="lg:text-[1.2rem] text-[1rem] sm:text-balance lg:text-pretty font-sans text-center"
+        >
+          Voicenotes is an award-winning AI note-taker to record your thoughts
+          and meetings, remember everything, and get insights right when you
+          need them.
+        </p>
+      </div>
+    </div>
+    <Wrapper className="grid grid-cols-4 max-sm:grid-cols-1 gap-3 p-2 mt-10">
+      <DownloadCard
+        alt="mobile device"
+        device={mobile}
+        header="Mobile"
+        platforms={['iPhone', 'Android', 'WhatsApp']}
+      />
+      <DownloadCard
+        alt="desktop device"
+        device={desktop}
+        header="Desktop"
+        platforms={['Mac', 'Windows']}
+      />
+      <DownloadCard
+        alt="watch device"
+        device={watch}
+        header="Watch"
+        platforms={['iPhone', 'Android']}
+      />
+      <DownloadCard
+        alt="web device"
+        device={web}
+        header="Web"
+        platforms={['web', 'extension']}
+      />
+    </Wrapper>
+  </section>
+</GradientWrapper>

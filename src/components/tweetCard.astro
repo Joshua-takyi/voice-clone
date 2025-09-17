@@ -1,0 +1,81 @@
+---
+import OptimizedImage from './OptimizedImage.astro';
+
+interface props {
+  icon?: string;
+  description?: string;
+  avatar?: string;
+  username?: string;
+}
+
+const { icon, description, avatar, username } = Astro.props;
+
+// Function to process highlighting markers
+const processHighlighting = (desc: string) => {
+  if (!desc) return desc;
+
+  // Replace [[text]] with highlighted spans
+  let processed = desc.replace(
+    /\[\[([^\]]+)\]\]/g,
+    '<mark class="bg-yellow-200 px-1 rounded rounded-full">$1</mark>'
+  );
+
+  // Replace **text** with bold highlighting
+  processed = processed.replace(
+    /\*\*([^*]+)\*\*/g,
+    '<strong class="bg-blue-100 px-1 rounded font-semibold ">$1</strong>'
+  );
+
+  // Replace __text__ with underline highlighting
+  processed = processed.replace(
+    /__([^_]+)__/g,
+    '<span class="bg-green-100 px-1 rounded underline">$1</span>'
+  );
+
+  return processed;
+};
+
+const processedDescription = description
+  ? processHighlighting(description)
+  : '';
+---
+
+<div class="flex p-3 gap-4 bg-[#f3f3f3] rounded-2xl">
+  <!-- Icon Container -->
+  <OptimizedImage
+    src={icon}
+    alt="Quote icon"
+    width={24}
+    height={24}
+    quality={80}
+    format="webp"
+    class="w-10 h-10"
+    loading="lazy"
+  />
+
+  <!-- Content Container -->
+  <div class="flex-1 space-y-3">
+    <!-- Description -->
+    <p
+      class="font-inter font-semibold text-[20px] leading-relaxed"
+      set:html={processedDescription}
+    />
+
+    <!-- User Info -->
+    <div class="flex items-center gap-3">
+      <div class="bg-dark/5 w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
+        <OptimizedImage
+          src={avatar}
+          alt={username}
+          width={32}
+          height={32}
+          quality={80}
+          format="webp"
+          class="w-full h-full object-cover"
+          loading="lazy"
+        />
+      </div>
+      <div class="text-gray-600 font-medium">{username}</div>
+    </div>
+  </div>
+</div>

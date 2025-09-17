@@ -1,0 +1,54 @@
+---
+import ai from '../../public/images/feature-ask-ai-create.png';
+import create from '../../public/images/feature-create.png';
+import meeting from '../../public/images/feature-meetings-recording.png';
+import privateImage from '../../public/images/feature-private.png';
+import transcription from '../../public/images/feature-smart-transcript.png';
+import voiceNote from '../../public/images/feature-voicenotes.png';
+import FeaturesCard from './FeaturesCard.astro';
+import Wrapper from './Wrapper.astro';
+---
+
+<section id="features" class="p-2 pt-[0.5rem] mt-[0.5rem] scroll-mt-16">
+  <h2 class="font-serif lg:text-[4.4rem] text-[3rem] text-center my-5">
+    Features
+  </h2>
+  <Wrapper className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10 ">
+    <FeaturesCard
+      image={voiceNote}
+      alt=""
+      title="Voice Notes"
+      description="Capture quick thoughts, daily reflections, new ideas, grocery lists, health logs, book highlights—anything. Just hit record from any device."
+    />
+    <FeaturesCard
+      image={meeting}
+      alt=""
+      title="Meetings"
+      description="Record in-person and online meetings in one click. Get a quick summary and full transcript. Works with all major meeting apps without a bot."
+    />
+    <FeaturesCard
+      image={create}
+      alt=""
+      title="Create"
+      description="Instantly turn notes into blogs, emails, to-do lists, or anything with a custom prompt. From idea to polished content—effortlessly."
+    />
+    <FeaturesCard
+      image={ai}
+      alt=""
+      title="Ask AI"
+      description=" Capture quick thoughts, daily reflections, new ideas, grocery lists, health logs, book highlights—anything. Just hit record from any device. "
+    />
+    <FeaturesCard
+      image={transcription}
+      alt=""
+      title="smart transcription"
+      description="Voicenotes is significantly more accurate than iPhone and Otter. You can whisper, speak in 100+ languages, remember names, and more."
+    />
+    <FeaturesCard
+      image={privateImage}
+      alt=""
+      title="privates"
+      description="All data is encrypted at rest, never used for AI training, and only accessible via your authenticated request. GDPR compliant. SOC 2 (via Vanta) in progress."
+    />
+  </Wrapper>
+</section>

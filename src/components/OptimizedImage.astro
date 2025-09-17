@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+
+export interface Props {
+  src: any; // ImageMetadata from astro:assets
+  alt: string;
+  width?: number;
+  height?: number;
+  quality?: number;
+  format?: 'webp' | 'avif' | 'jpeg' | 'png';
+  loading?: 'lazy' | 'eager';
+  class?: string;
+  sizes?: string;
+  usePicture?: boolean;
+  decoding?: 'async' | 'sync' | 'auto';
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+
+const {
+  src,
+  alt,
+  width = 800,
+  height = 400,
+  quality = 80,
+  format = 'webp',
+  loading = 'lazy',
+  class: className = '',
+  sizes,
+  decoding = 'async',
+  fetchpriority,
+} = Astro.props;
+---
+
+<Image
+  src={src}
+  alt={alt}
+  width={width}
+  height={height}
+  quality={quality}
+  format={format}
+  loading={loading}
+  class={className}
+  sizes={sizes}
+  decoding={decoding}
+  fetchpriority={fetchpriority}
+/>
